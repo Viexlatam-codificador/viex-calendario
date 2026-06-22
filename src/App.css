@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --paper: #EDEFF2;
+  --paper-2: #F7F8FA;
+  --ink: #16181D;
+  --ink-soft: #5B6168;
+  --stamp: #C23B22;
+  --ledger: #4F6B5C;
+  --line: #D7DAE0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.vc-root { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+
+.vc-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 20px; }
+.vc-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: .05em; text-transform: uppercase; }
+.vc-header h1 { font-family: 'Fraunces', serif; font-size: 28px; margin: 2px 0 0; }
+.vc-brand-switch { display: flex; align-items: center; gap: 8px; }
+.vc-brand-switch select { font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+
+.vc-banner { display: flex; align-items: center; gap: 8px; background: #FFF3EE; border: 1px solid var(--stamp); color: var(--stamp); font-size: 12px; padding: 8px 12px; border-radius: 3px; margin-bottom: 16px; }
+.vc-empty { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 13px; padding: 40px 0; justify-content: center; }
+.vc-spin { animation: vc-spin 1s linear infinite; }
+@keyframes vc-spin { to { transform: rotate(360deg); } }
+
+.vc-main { display: flex; flex-direction: column; gap: 22px; }
+.vc-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
+.vc-card h3 { font-family: 'Fraunces', serif; font-size: 16px; margin: 0 0 14px; }
+.vc-muted { font-size: 12px; color: var(--ink-soft); }
+
+.vc-form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.vc-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; font-size: 12px; }
+.vc-field > span { font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .03em; font-size: 10px; }
+.vc-field input, .vc-field textarea, .vc-field select {
+  font-family: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--ink);
+}
+
+.vc-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 8px 13px; border-radius: 3px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.vc-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.vc-btn.primary:hover { background: var(--stamp); border-color: var(--stamp); }
+.vc-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.vc-icon-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 3px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.vc-icon-btn.danger { color: var(--stamp); }
+.vc-icon-btn:hover { border-color: var(--ink); }
+
+.vc-flyer-row { display: flex; align-items: center; gap: 10px; }
+.vc-flyer-preview { width: 46px; height: 46px; object-fit: cover; border: 1px solid var(--line); border-radius: 3px; }
+.vc-flyer-placeholder { width: 46px; height: 46px; border: 1px dashed var(--line); border-radius: 3px; display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+
+.vc-chip-row { display: flex; gap: 6px; }
+.vc-chip { font-size: 12px; padding: 6px 11px; border-radius: 14px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink-soft); }
+.vc-chip.is-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.vc-calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+.vc-calendar-nav { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-size: 14px; text-transform: capitalize; }
+.vc-grid-week, .vc-grid-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.vc-weekday { font-size: 10px; text-transform: uppercase; color: var(--ink-soft); text-align: center; padding-bottom: 4px; }
+.vc-day { min-height: 70px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 3px; padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.vc-day.is-empty { background: transparent; border-color: transparent; }
+.vc-daynum { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink-soft); }
+.vc-chip-dot { font-size: 9px; padding: 1px 5px; border: 1px solid; border-radius: 8px; display: inline-flex; align-items: center; gap: 3px; text-transform: uppercase; background: #fff; }
+.vc-chip-dot span { width: 5px; height: 5px; border-radius: 50%; display: inline-block; }
+
+.vc-library-row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.vc-library-row:last-child { border-bottom: none; }
+.vc-library-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex: 0 0 auto; }
+.vc-library-main { flex: 1; min-width: 0; }
+.vc-library-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.vc-tag { font-size: 10px; text-transform: uppercase; color: var(--ink-soft); background: var(--paper); padding: 2px 6px; border-radius: 8px; }
+.vc-library-top input[type=date] { font-size: 11px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 2px; }
+.vc-library-main p { font-size: 12.5px; margin: 0 0 6px; line-height: 1.4; }
+.vc-library-flyer { max-width: 140px; border: 1px solid var(--line); border-radius: 3px; }
+.vc-library-actions { display: flex; flex-direction: column; gap: 4px; }
+
+.vc-modal-overlay { position: fixed; inset: 0; background: rgba(22,24,29,.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.vc-modal { background: #fff; width: 360px; max-width: 100%; border-radius: 4px; padding: 18px 20px; }
+.vc-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.vc-modal-head h2 { font-family: 'Fraunces', serif; font-size: 16px; margin: 0; }
+
+@media (max-width: 560px) {
+  .vc-form-grid { grid-template-columns: 1fr; }
+}
